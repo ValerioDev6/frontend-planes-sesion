@@ -1,0 +1,71 @@
+<h2 mat-dialog-title class="text-2xl font-bold uppercase text-center mb-4">{{ operation }} Firma</h2>
+
+<mat-dialog-content class="mat-typography rounded-2xl relative min-h-[300px]">
+  <ng-container *ngIf="isLoading; else formContent">
+    <div class="absolute inset-0 flex items-center justify-center bg-white bg-opacity-90">
+      <div class="flex flex-col items-center">
+        <mat-spinner diameter="64"></mat-spinner>
+        <p class="mt-4 text-2xl font-semibold text-gray-700">Cargando datos de Firma...</p>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #formContent>
+    <form [formGroup]="FirmaForm" class="flex flex-col gap-6 p-4">
+      <div class="grid grid-cols-1 gap-6">
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Personal</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-select formControlName="id_personal">
+            <mat-option *ngFor="let personal of personales" [value]="personal.id">
+              {{personal.usuario}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="FirmaForm.get('id_personal')?.invalid && FirmaForm.get('id_personal')?.touched">
+            El personal es requerido
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Fecha de Firma</mat-label>
+          <mat-icon matPrefix>event</mat-icon>
+          <input matInput [matDatepicker]="picker" formControlName="fecha_firma"
+                 [value]="FirmaForm.get('fecha_firma')!.value | date:'yyyy-MM-dd'"
+                 (dateChange)="updateDateFormat($event)">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="FirmaForm.get('fecha_firma')?.invalid && FirmaForm.get('fecha_firma')?.touched">
+            La fecha de firma es requerida
+          </mat-error>
+        </mat-form-field>
+
+
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>URL de Firma</mat-label>
+          <mat-icon matPrefix>link</mat-icon>
+          <input matInput formControlName="firma_url">
+          <mat-error *ngIf="FirmaForm.get('firma_url')?.invalid && FirmaForm.get('firma_url')?.touched">
+            La URL de firma es requerida
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>URL de Sello</mat-label>
+          <mat-icon matPrefix>link</mat-icon>
+          <input matInput formControlName="sello_url">
+          <mat-error *ngIf="FirmaForm.get('sello_url')?.invalid && FirmaForm.get('sello_url')?.touched">
+            La URL de sello es requerida
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </form>
+  </ng-template>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="p-4">
+  <button mat-button (click)="cancelar()" class="mr-2">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="FirmaForm.invalid || isLoading" (click)="saveFirma()">
+    {{ operation }}
+  </button>
+</mat-dialog-actions>

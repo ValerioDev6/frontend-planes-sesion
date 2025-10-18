@@ -1,0 +1,100 @@
+<div class="flex h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
+  <!-- sidebar -->
+  <div [ngClass]="{ 'w-16': sidebarCollapsed, 'w-64': !sidebarCollapsed }"
+    class="flex flex-col bg-white dark:bg-gray-800 transition-all duration-300 border-r border-gray-200 dark:border-gray-700">
+    <div class="flex items-center justify-center h-16 bg-white dark:bg-gray-800">
+      <span [class.hidden]="sidebarCollapsed" class="text-[#495057] dark:text-gray-200 font-bold uppercase">
+        Panel Administrador
+      </span>
+    </div>
+
+    <!-- RUTAS -->
+    <div class="flex flex-col flex-1 overflow-y-auto">
+      <nav class="flex-1 items-center bg-white dark:bg-gray-800">
+        <ng-container *ngFor="let item of menuItems">
+          <ng-container *ngIf="hasRole(item.roles)">
+            <a *ngIf="!item.children"
+               [routerLink]="item.path"
+               routerLinkActive="bg-slate-200 dark:bg-gray-700"
+               [matTooltip]="item.title"
+               matTooltipPosition="right"
+               [matTooltipDisabled]="!sidebarCollapsed"
+               [matTooltipShowDelay]="500"
+               class="flex items-center px-4 py-2 text-[#495057] dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-gray-700 cursor-pointer transition-colors duration-200">
+              <mat-icon class="h-6 w-6 mr-2 text-gray-400 dark:text-gray-500">{{item.icon}}</mat-icon>
+              <span [class.hidden]="sidebarCollapsed">{{item.title}}</span>
+            </a>
+
+            <div *ngIf="item.children">
+              <a (click)="toggleSubMenu(item)"
+                 class="flex items-center px-4 py-2 text-[#495057] dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-gray-700 cursor-pointer transition-colors duration-200"
+                 [matTooltip]="item.title"
+                 matTooltipPosition="right"
+                 [matTooltipDisabled]="!sidebarCollapsed"
+                 [matTooltipShowDelay]="500">
+                <mat-icon class="h-6 w-6 mr-2 text-gray-400 dark:text-gray-500">{{item.icon}}</mat-icon>
+                <span [class.hidden]="sidebarCollapsed">{{item.title}}</span>
+                <mat-icon class="ml-auto" *ngIf="!sidebarCollapsed">
+                  {{ item.expanded ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+              </a>
+
+              <div *ngIf="item.expanded" [ngClass]="{'pl-4': !sidebarCollapsed, 'pl-0': sidebarCollapsed}">
+                <ng-container *ngFor="let child of item.children">
+                  <a *ngIf="hasRole(child.roles)"
+                     [routerLink]="child.path"
+                     routerLinkActive="bg-slate-200 dark:bg-gray-700"
+                     class="flex items-center px-4 py-2 text-[#495057] dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-gray-700 cursor-pointer transition-colors duration-200"
+                     [matTooltip]="child.title"
+                     matTooltipPosition="right"
+                     [matTooltipDisabled]="!sidebarCollapsed"
+                     [matTooltipShowDelay]="500">
+                    <mat-icon class="h-6 w-6 mr-2 text-gray-400 dark:text-gray-500">{{child.icon}}</mat-icon>
+                    <span [class.hidden]="sidebarCollapsed">{{child.title}}</span>
+                  </a>
+                </ng-container>
+              </div>
+            </div>
+          </ng-container>
+        </ng-container>
+
+        <a matTooltip="Cerrar Sesión"
+           matTooltipPosition="right"
+           (click)="logout()"
+           [matTooltipDisabled]="!sidebarCollapsed"
+           [matTooltipShowDelay]="500"
+           class="flex items-center px-4 py-2 text-[#495057] dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-gray-700 cursor-pointer transition-colors duration-200">
+          <mat-icon class="h-6 w-6 mr-2 text-gray-400 dark:text-gray-500">exit_to_app</mat-icon>
+          <span [class.hidden]="sidebarCollapsed">Cerrar Sesión</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+
+ <!-- Main content -->
+
+<div class="flex flex-col flex-1 overflow-y-auto bg-[#EFF3F8] dark:bg-gray-900 transition-colors duration-300">
+  <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-800 border-b border-[#EFF3F8] dark:border-gray-700 transition-colors duration-300">
+    <div class="flex items-center px-4">
+      <button (click)="toggleSidebar()" class="text-gray-500 dark:text-gray-400 focus:outline-none focus:text-gray-700 dark:focus:text-gray-300 transition-colors duration-200">
+        <mat-icon *ngIf="!sidebarCollapsed">menu</mat-icon>
+        <mat-icon *ngIf="sidebarCollapsed">close</mat-icon>
+      </button>
+    </div>
+    <div class="flex items-center pr-4">
+      <button class="flex items-center gap-4 justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none focus:text-gray-700 dark:focus:text-gray-300 transition-colors duration-200">
+        <mat-slide-toggle (click)="setDarkMode()" class="mr-2"></mat-slide-toggle>
+        <p class="dark:text-gray-300">{{ (user$ | async)!.email }}</p>
+        <mat-icon class="text-gray-500 dark:text-gray-400">person</mat-icon>
+      </button>
+    </div>
+  </div>
+  <div class="p-4 xl:p-7 min-h-screen bg-[#EFF3F8] dark:bg-gray-900 transition-colors duration-300 ">
+
+      <app-breadcrumb></app-breadcrumb>
+      <router-outlet></router-outlet>
+  </div>
+</div>
+
+</div>

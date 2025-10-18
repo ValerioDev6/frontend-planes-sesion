@@ -1,0 +1,13 @@
+
+
+<nav class="bg-[#EFF3F8] rounded-lg mb-4 dark:bg-[#111827] ">
+    <ol class="list-reset flex text-gray-600 text-[13px]">
+      <li><a routerLink="./dashboard" class="text-[#6C757D] hover:underline"><mat-icon class="text-[18px]">home</mat-icon></a></li>
+      <li *ngFor="let item of breadcrumbs; let last = last" >
+        <span>/</span>
+        <a *ngIf="!last" [routerLink]="item.url" class="mx-2 text-[#6C757D] dark:text-white hover:underline">
+          {{ item.label }}</a>
+        <span *ngIf="last" class="mx-2 text-gray-800 dark:text-white">{{ item.label }}</span>
+      </li>
+    </ol>
+  </nav>

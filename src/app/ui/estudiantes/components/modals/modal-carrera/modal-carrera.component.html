@@ -1,0 +1,51 @@
+<h2 style="color: white;" mat-dialog-title class="text-2xl bg-blue-500 font-bold uppercase text-center mb-4 py-3 rounded-t-lg flex items-center justify-center">
+  <span >{{ operation }} Carrera</span>
+</h2>
+
+<mat-dialog-content class="mat-typography rounded-2xl relative  rounded-tl-lg">
+  <ng-container *ngIf="isLoading; else formContent">
+    <div class="flex items-center justify-center py-8">
+      <div class="flex flex-col items-center">
+        <mat-spinner diameter="64"></mat-spinner>
+        <p class="mt-4 text-2xl font-semibold text-gray-700">Cargando datos de Carrera...</p>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #formContent>
+    <form [formGroup]="CarreraForm" class="flex flex-col gap-6 p-4">
+      <div class="grid grid-cols-1 gap-6">
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Nombre de la Carrera</mat-label>
+          <mat-icon matPrefix>school</mat-icon>
+          <input matInput formControlName="nombre_carrera" placeholder="Ingrese el nombre de la carrera">
+          <mat-error *ngIf="nombreControl?.invalid && (nombreControl?.touched || nombreControl?.dirty)">
+            <ng-container *ngIf="nombreControl?.errors?.['required']">El nombre de la carrera es requerido</ng-container>
+            <ng-container *ngIf="nombreControl?.errors?.['minlength']">El nombre debe tener al menos 3 caracteres</ng-container>
+            <ng-container *ngIf="nombreControl?.errors?.['maxlength']">El nombre no puede exceder los 200 caracteres</ng-container>
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Escuela</mat-label>
+          <mat-icon matPrefix>business</mat-icon>
+          <mat-select formControlName="id_escuela">
+            <mat-option *ngFor="let escuela of escuelas" [value]="escuela.id">
+              {{escuela.nombre}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="idEscuelaControl?.invalid && idEscuelaControl?.touched">
+            La escuela es requerida
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </form>
+  </ng-template>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="p-4">
+  <button mat-button (click)="cancelar()" class="mr-2">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="CarreraForm.invalid || isLoading" (click)="saveCarrera()">
+    {{ operation }}
+  </button>
+</mat-dialog-actions>

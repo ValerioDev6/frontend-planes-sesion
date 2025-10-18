@@ -1,0 +1,124 @@
+{
+  "usuarios": [
+    {
+      "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      "usuario": "valerio",
+      "apellidos": "González Pére",
+      "email": "valerio@example.com",
+      "edad": 12,
+      "tipo_usuario": "Instructor",
+      "estado": true,
+      "imagen": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJcAAACUCAMAAACp1UvlAAAAilBMVEX///8wMzj8/PwsLzT5+fkuMTcAAAApLDIfIynx8fHm5uYcICb09PTu7u4mKS8iJizKyssqKy6urq8kJSgAAA7e3t8cHSCEhYa2t7jY2NiTlJXQ0NG/v79rbG0xMjRJS05CREgNERigoKF7fX5YWVtjZGc4Oj4TFRgVGiF0dXcBDBdPUlcEBw1BSEkj+UzGAAAJRUlEQVR4nO1ba3fqKhCVIA0GAyExD2NC3q/q/f9/7+Kj59hWIVHb8yV7rdPVdZaF7TDM7BlgsZgxY8aMGTNmzJgxY8aMaxjrlW0dYdur5b8mc4HluHGV1lneAtDm+3oIS3e3+qeUVpY7tJRhz+PchAgACCGlnucxcx861j+ynBPXuMAIIci9oDhsNhv579AF3pGjid/RUFpyiX+Vk2HFOfa4QJTQfJ+GZeRsfYndcVGbrGWEIuB5cB/Zv8dJmmrgPUQ8OIjBvbFeq21SNt2BSrO9t7H/S7yWyd7zAMIgi3fLu8tkrJ0hwwxAzKrtb9BymsIEsIDhTuvXdjS8BQgQElo/7WdWKm1F2d4dudmsuMUQYVquf5RWKTAw3+toQgiwSi5t1tfOz7Hya08gkrsT18SOAUOUxT8VbCPIAPUeGX47dEKazP8JL1uFgXQUOfbkwY+fj1oGOI9eTcpY2E2BTFI+/IWt4YBQF7/aYH7mAZzvHv57Y2GU0BRB+sqkaSy2nIIutZ4bxmkpCJpXJiZHcIDD50KQcdzPWHj1qyKZtJZngkP5gqHshiCvflW82LYcsFfQkrl1INJir3F+C1BwcF8ylDR+SkAwvIKYXcud+BprLY4yo8EiCF8w0tCDLn7BOB9Y7Rk4JE8P4waApMYrE4ifm0I8K8kcLuj+xVp4dwA0fzK+tlz0I4Tw2nfDNE2HOPJHTFgSQJ5zjTgAWLsVjSQUbwWmlDJSvGWxbo0MYwggfkaPbaHwBt2HkpphAT4gTCwGdcIyFusO0vaJGu4/CgONc/nDgSPwCQiTWLOaEQZd+TCv6ACIZhV3rSfAdwSputIwBibaRws4O4Nmo86ybm+iG7QA8IR6La0NII9G15KIjco7jUXSwZusJOheTSwkYPNY9WYQxBrlJxx+l5a0WHa/6JWwcuhVj7BauAWiCoEqJ4XmfVoA9OoQFePHPGxdc6pK/MYi7lW0AGLKELUskIb5bTgekN6lILZVsjq6WKacICTQe8C/BgZb5QcqoiO2UcoGn8LD9MLNLkCvjF3G5naEuIKZquyxTE2qTSbf4PaoVe50t9DRAkjt2BFB7WS9k3KulrsD1fICnXIh13JJpi6kn4tA+Tf2XhG7PqARzCmj6gD5HQkGB2XG9lutewHAa+UkkQwVE/VhiE31Lt+NMBfgQjmGBcBhogzLTI2idPAIXhArx1g1fKJuXb2DQt0kScbwQr16mtCb6GC7d80eXzhshH8JTz2Ni2E2qagpe9io2wi7EeYCPFdPs5URbFLvqvJ0IsT6b4Tje6l6kCUGeFKJ23BP45DLRilyzuh0/YMW6oT6J0iN4+k+H3p6XkQXBWrdtv8MK+OBzr7bt1sFxydAbaVeYTZFtPot7LUZFWsdDGsri5hQpeb4gh2AgbaZGun0F3zXxgBZT+0n8UK9dkxZxql59foligqYT+DlQNDr27PORm2uESEzKVA7IXM75hhei1RZeLyNiExJAX+A17pRJMkgHlG1TuUFYT+mm70Cd33/EI7xm4m85H7sRx1urJrbS4lGtnblfswm+P22hcG4Wnhd3QqvbDNSt5e92UzgZeUwGCsknYx8iReMVGNPkkLCppRqdqbPj38/7II3j5+zOIKcvDXjtXFK9TnhCobUE1OOErZhk5uYEAyytJxy6pZDMunIYuB0Wtds6e8cie3EljpHZFIFGQdU0yl8CSwC4CS9KuNK9uQp6KhpCMwnTWNtgF7o/MHa2iZlXFVVGLuOP+F+VYzN2pjSazIQUndzrkhFcdP2RU+wRN8XJEvjkWtjDHxqL7NiTFMznGA7DSHe5zaryb2Ajbi9c5TFopvYOHF7XU16ZFVmxe2uDiL9oJ9x14O3iRtYZqJeEx5tlxB+V05AHuwTjeuERNME+Y5lzbG6Utllx5StKrppUak79NKskzu/MVFWM+sq4Np6CDESKXg5PTAnn6r5B1X159/RN9+YBdV9/w89uJ9+Z2Fv3j/tcIIRTcwTRFDfC5xWLh45HXXlZrn1bWQcjFTnL1/B7kX0qACHB3KKlYM7PQq303rWNWh+O3O0cJL2+oMQo5tfNWFTWJ2I3dpAyQGRh64ryBwZ3DDYdpq1wHFb1t+JrRtuNo9dCkgJKL6JHSsf0V/6CpkFv8aLiGiOae5jC7+XNUY6or30DaL7JgI41BxrKRBigL5IA1dd+98Dgl/Kq7Kb2Cm8xqpA9PPJwKjThFtgn9tJ21awJ241lf2XG1bhmO74TXx2poY9FLs+sG5McX3kte0epQXM7GrzuQXQqAIN/DfArlYynRq6rnBVkO5kmfnkNcOSXB2K7e7LLT3+Mlm3JuyevJW/lHHhz82h+GHvOuL9srWXQ4D6py/g2cIUnXP5dUK6/o6PgiEOBBnVhFLD4ZLOyfft9pGY+gH0fs7S7kFKjOdv/UpVE0AuTu5g1U8sZHC+4+R6gOevefJRdsI8D7WuugfjKr8cyUQdGtta08GQHnG2mHHcnw+k7aM4dI6CcuFSAadr+rsIpcXgeThnP07ZXwN1w0noGOUBjW/4jYARBwBeOkKrkI8V9xdgEJ3k97oiAMLnr65eowwE6i83yndNcec22i1beV14zoR+3QH69MXVzzjWGiYg9dljl0mOxzETjKUXJongwste//jKyT1A+eUtzDKqC/0BNwq66uJNdlhA+J7+xGs1uyGQk+by9de7BmCqkPqQsTb2jdMuNqIcC+7pbmk+CKP0KGAk/hBOVpkGxc1TSGSSTVslH+XnNu0gCPLXevxfWnKCfQABbsuPCZdWMuSIMkwphEIIyE3KGDbFPnZs4/w3C6s6PtIi4U++ITVcQQAqQHnlv1Zyesia523bZnV67GVeudGu6hiA7z/5DOzMImQyZuO22p13wOXnemWfsFpe//cqqZEnPa394WdzJ2yrQNZJeLOP1b1KOwn5wQSwb+PfeTRqbCvGuHQZkIWJfYubsfTdNDPlnqD4t1id1sgq9z1BCJLDoR3KxNla9nopsbatXRLFDX/rKESwx8PYh5KvwmpXCeZxCCEjxGzzbL+v632W5S0lmCIh5LbMyzGvBF4OwynTvCiYeXwr/Qfyd5MUJAvd33rwewNLe+tWGeDsCEyw/EnNto4T//feR9+HsfKlV7kSUbLzfyEkzJgxY8aMGTNmzJgx4xb+BxZlqHO223AEAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "usuario": "maria",
+      "apellidos": "López García",
+      "email": "maria@example.com",
+      "edad": 28,
+      "tipo_usuario": "regular",
+      "estado": true,
+      "imagen": "maria.png"
+    },
+    {
+      "id": "3e7c3f6d-9be0-4b0e-b191-47ceed3d7beb",
+      "usuario": "carlos",
+      "apellidos": "Martínez Rodríguez",
+      "email": "carlos@example.com",
+      "edad": 45,
+      "tipo_usuario": "premium",
+      "estado": true,
+      "imagen": "carlos.jpg"
+    },
+    {
+      "id": "5daa6202-2fda-4d5f-b641-2a3e7f0e8b1c",
+      "usuario": "ano",
+      "apellidos": "Sánchez Fernández",
+      "email": "ana@example.com",
+      "edad": 23,
+      "tipo_usuario": "regular",
+      "estado": false,
+      "imagen": "ana.png"
+    },
+    {
+      "id": "a1b2c3d4-e5f6-4a5b-9c3d-2e1f0a9b8c7d",
+      "usuario": "pedro",
+      "apellidos": "Díaz Ruiz",
+      "email": "pedro@example.com",
+      "edad": 37,
+      "tipo_usuario": "premium",
+      "estado": true,
+      "imagen": "pedro.jpg"
+    },
+    {
+      "id": "9f8e7d6c-5b4a-3c2d-1e0f-9a8b7c6d5e4f",
+      "usuario": "laura",
+      "apellidos": "Gómez Torres",
+      "email": "laura@example.com",
+      "edad": 31,
+      "tipo_usuario": "regular",
+      "estado": true,
+      "imagen": "laura.png"
+    },
+    {
+      "id": "2a3b4c5d-6e7f-8g9h-1i2j-3k4l5m6n7o8p",
+      "usuario": "javier",
+      "apellidos": "Hernández Moreno",
+      "email": "javier@example.com",
+      "edad": 29,
+      "tipo_usuario": "admin",
+      "estado": true,
+      "imagen": "javier.jpg"
+    },
+    {
+      "id": "1q2w3e4r-5t6y-7u8i-9o0p-1a2s3d4f5g6h",
+      "usuario": "sofia",
+      "apellidos": "Jiménez Navarro",
+      "email": "sofia@example.com",
+      "edad": 26,
+      "tipo_usuario": "regular",
+      "estado": false,
+      "imagen": "sofia.png"
+    },
+    {
+      "id": "7z6x5c4v-3b2n-1m0k-9j8h-7g6f5d4s3a2q",
+      "usuario": "miguel",
+      "apellidos": "Álvarez Castro",
+      "email": "miguel@example.com",
+      "edad": 42,
+      "tipo_usuario": "premium",
+      "estado": true,
+      "imagen": "miguel.jpg"
+    },
+    {
+      "id": "0p9o8i7u-6y5t-4r3e-2w1q-0a9s8d7f6g5h",
+      "usuario": "elena",
+      "apellidos": "Romero Ortiz",
+      "email": "elena@example.com",
+      "edad": 34,
+      "tipo_usuario": "regular",
+      "estado": true,
+      "imagen": "elena.png"
+    },
+    {
+      "id": "pW_ihvK",
+      "usuario": "FINAL",
+      "apellidos": "FINAL",
+      "email": "1433044@senati.pe",
+      "edad": 21,
+      "tipo_usuario": "Jefatura",
+      "estado": false,
+      "imagen": "imagen.jpg"
+    },
+    {
+      "id": "Fnmmwae",
+      "usuario": "qwewq",
+      "apellidos": "wqeqwe",
+      "email": "1433044@senati.pe",
+      "edad": 21,
+      "tipo_usuario": "Instructor",
+      "estado": true,
+      "imagen": "123123"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<h2 mat-dialog-title class="text-2xl font-bold uppercase text-center mb-4">
+  {{ operation }} Metodologias
+</h2>
+
+<mat-dialog-content class="mat-typography rounded-2xl relative min-h-[150px]">
+  <ng-container *ngIf="isLoading; else formContent">
+    <div class="absolute inset-0 flex items-center justify-center bg-white bg-opacity-90">
+      <div class="flex flex-col items-center">
+        <mat-spinner diameter="64"></mat-spinner>
+        <p class="mt-4 text-2xl font-semibold text-gray-700">Cargando datos de las metodologias...</p>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #formContent>
+    <form [formGroup]="MetodologiaForm" class="flex flex-col gap-6 p-4">
+      <div class="grid grid-cols-1 gap-6">
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Nombre</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput formControlName="nombre" placeholder="Ingrese el nombre de la metodologia">
+          <mat-error *ngIf="MetodologiaForm.get('nombre')?.invalid && MetodologiaForm.get('nombre')?.touched">
+            El nombre de la metodologia   es requerido
+          </mat-error>
+        </mat-form-field>
+
+      </div>
+    </form>
+  </ng-template>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="p-4">
+  <button mat-button (click)="cancelar()" class="mr-2">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="MetodologiaForm.invalid || isLoading" (click)="saveMetodologisa()">
+    {{ operation }}
+  </button>
+</mat-dialog-actions>

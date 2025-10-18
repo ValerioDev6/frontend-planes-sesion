@@ -1,0 +1,79 @@
+table{
+  width: 100%
+}
+
+
+.mat-mdc-form- {
+  font-size: 14px;
+  width: 100%
+}
+
+
+td, th {
+  width: 25%
+}
+
+/* Ajustar el ancho de columnas específicas */
+.mat-column-usuario,
+.mat-column-email{
+  width: 15%; /* Ajusta este valor según tus necesidades */
+}
+
+/* Ajustar el ancho de la columna de acciones */
+.mat-column-acciones {
+  width: 120px; /* Ajusta este valor según tus necesidades */
+  white-space: nowrap;
+}
+.mat-column-apellidos{
+  width: 10%;
+}
+/* Asegurar que los iconos de acción estén en línea */
+.mat-column-acciones a {
+  display: inline-block;
+  margin-right: 8px;
+
+}
+
+.mat-column-edad{
+  width: 10%;
+}
+
+.mat-column-estado{
+  width:5%;
+}
+
+
+.mat-column-tipo_usuario{
+  width: 10%;
+}
+
+.mat-mdc-form-field-focus-overlay{
+  background-color: white;
+}
+
+
+/* src/styles.scss o un archivo de estilos global */
+.table-custom {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px; /* Espacio vertical entre las filas */
+}
+
+.table-custom th,
+.table-custom td {
+  padding: 5px 15px; /* Espacio alrededor de los contenidos de las celdas */
+}
+
+.table-custom img {
+  margin: 0 auto; /* Centrar la imagen */
+  display: block;
+}
+
+.table-custom th {
+  background-color: #F8F9FA;
+  color: #343A50;
+}
+
+.table-custom .mat-cell {
+  vertical-align: middle; /* Alinear verticalmente el contenido de las celdas */
+}

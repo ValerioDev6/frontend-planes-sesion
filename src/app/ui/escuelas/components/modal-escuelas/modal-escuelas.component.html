@@ -1,0 +1,43 @@
+<h2 mat-dialog-title class="text-2xl font-bold uppercase text-center mb-4">
+  {{ operation }} CFP
+</h2>
+
+<mat-dialog-content class="mat-typography rounded-2xl relative min-h-[300px]">
+  <ng-container *ngIf="isLoading; else formContent">
+    <div class="absolute inset-0 flex items-center justify-center bg-white bg-opacity-90">
+      <div class="flex flex-col items-center">
+        <mat-spinner diameter="64" ></mat-spinner>
+        <p class="mt-4 text-2xl font-semibold text-gray-700">Cargando datos del CFP...</p>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #formContent>
+    <form [formGroup]="cfpForm" class="flex flex-col gap-6 p-4">
+      <div class="grid grid-cols-1 gap-6">
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Nombre</mat-label>
+          <mat-icon matPrefix>school</mat-icon>
+          <input matInput formControlName="nombre_cfp" placeholder="Ingrese el nombre del CFP">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Dirección Zonal</mat-label>
+          <mat-icon matPrefix>location_on</mat-icon>
+          <mat-select formControlName="id_direccion_zonal">
+            <mat-option *ngFor="let direccion of direccionesZonales" [value]="direccion.id">
+              {{direccion.nombre}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </form>
+  </ng-template>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="p-4">
+  <button mat-button (click)="cancelar()" class="mr-2">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="cfpForm.invalid || isLoading" (click)="saveCfp()">
+    {{ operation }}
+  </button>
+</mat-dialog-actions>

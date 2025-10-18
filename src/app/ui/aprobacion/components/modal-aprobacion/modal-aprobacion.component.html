@@ -1,0 +1,64 @@
+<h2 mat-dialog-title class="text-2xl font-bold uppercase text-center mb-4">{{ operation }} Aprobación</h2>
+
+<mat-dialog-content class="mat-typography rounded-2xl relative min-h-[300px]">
+  <ng-container *ngIf="isLoading; else formContent">
+    <div class="absolute inset-0 flex items-center justify-center bg-white bg-opacity-90">
+      <div class="flex flex-col items-center">
+        <mat-spinner diameter="64"></mat-spinner>
+        <p class="mt-4 text-2xl font-semibold text-gray-700">Cargando datos de Aprobación...</p>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #formContent>
+    <form [formGroup]="AprobacionForm" class="flex flex-col gap-6 p-4">
+      <div class="grid grid-cols-1 gap-6">
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Estado</mat-label>
+          <mat-icon matPrefix>info</mat-icon>
+          <input matInput formControlName="estado">
+          <mat-error *ngIf="AprobacionForm.get('estado')?.invalid && AprobacionForm.get('estado')?.touched">
+            El estado es requerido
+          </mat-error>
+        </mat-form-field>
+
+
+
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Fecha de Aprobación</mat-label>
+          <mat-icon matPrefix>event</mat-icon>
+          <input matInput [matDatepicker]="picker" formControlName="fecha_aprobacion"
+                 [value]="AprobacionForm.get('fecha_aprobacion')!.value | date:'yyyy-MM-dd'"
+                 (dateChange)="updateDateFormat($event)">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="AprobacionForm.get('fecha_aprobacion')?.invalid && AprobacionForm.get('fecha_aprobacion')?.touched">
+            La fecha de firma es requerida
+          </mat-error>
+        </mat-form-field>
+
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Plan de Sesión</mat-label>
+          <mat-icon matPrefix>assignment</mat-icon>
+          <mat-select formControlName="id_plan_sesion">
+            <mat-option *ngFor="let plan of planesSesion" [value]="plan.id">
+              {{plan.nombre_plan}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="AprobacionForm.get('id_plan_sesion')?.invalid && AprobacionForm.get('id_plan_sesion')?.touched">
+            El plan de sesión es requerido
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </form>
+  </ng-template>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="p-4">
+  <button mat-button (click)="cancelar()" class="mr-2">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="AprobacionForm.invalid || isLoading" (click)="saveAprobacion()">
+    {{ operation }}
+  </button>
+</mat-dialog-actions>

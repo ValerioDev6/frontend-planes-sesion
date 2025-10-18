@@ -1,0 +1,24 @@
+<h2 mat-dialog-title class="text-2xl font-bold uppercase text-center mb-4">
+  {{ data.id ? 'Editar Direccion Zonal' : 'Agregar Nueva Direccion Zonal' }}
+</h2>
+
+<mat-dialog-content class="mat-typography">
+  <form [formGroup]="direccionZonalForm" class="flex flex-col gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-1 gap-4">
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Nombre</mat-label>
+        <mat-icon matPrefix>location_on</mat-icon>
+        <input matInput formControlName="nombre" placeholder="Ingrese el nombre de la dirección zonal">
+      </mat-form-field>
+    </div>
+  </form>
+
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="direccionZonalForm.invalid" (click)="saveDireccionZonal()">
+    {{ data.id ? 'Actualizar' : 'Agregar' }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,49 @@
+<h2 mat-dialog-title class="text-2xl font-bold uppercase text-center mb-4">
+  {{ operation }} Perfil
+</h2>
+
+<mat-dialog-content class="mat-typography rounded-2xl relative min-h-[300px]">
+  <ng-container *ngIf="isLoading; else formContent">
+    <div class="absolute inset-0 flex items-center justify-center bg-white bg-opacity-90">
+      <div class="flex flex-col items-center">
+        <mat-spinner diameter="64"></mat-spinner>
+        <p class="mt-4 text-2xl font-semibold text-gray-700">Cargando datos de Perfil...</p>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #formContent>
+    <form [formGroup]="PerfilForm" class="flex flex-col gap-6 p-4">
+      <div class="grid grid-cols-1 gap-6">
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Perfil</mat-label>
+          <mat-icon matPrefix>school</mat-icon>
+          <input matInput formControlName="nombre" placeholder="Ingrese el nombre del perfil">
+          <mat-error *ngIf="PerfilForm.get('nombre')?.invalid && PerfilForm.get('nombre')?.touched">
+            El nombre del perfil es requerido
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Personal</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-select formControlName="id_personal">
+            <mat-option *ngFor="let personal of personales" [value]="personal.id">
+              {{personal.usuario}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="PerfilForm.get('id_personal')?.invalid && PerfilForm.get('id_personal')?.touched">
+            El personal es requerido
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </form>
+  </ng-template>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="p-4">
+  <button mat-button (click)="cancelar()" class="mr-2">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="PerfilForm.invalid || isLoading" (click)="savePerfil()">
+    {{ operation }}
+  </button>
+</mat-dialog-actions>

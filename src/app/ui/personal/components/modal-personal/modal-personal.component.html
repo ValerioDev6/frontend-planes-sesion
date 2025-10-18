@@ -1,0 +1,49 @@
+<h2 mat-dialog-title class="text-2xl font-bold uppercase text-center mb-4">
+  {{ operation }} Personal
+</h2>
+
+<mat-dialog-content class="mat-typography rounded-2xl relative min-h-[300px]">
+  <ng-container *ngIf="isLoading; else formContent">
+    <div class="absolute inset-0 flex items-center justify-center bg-white bg-opacity-90">
+      <div class="flex flex-col items-center">
+        <mat-spinner diameter="64"></mat-spinner>
+        <p class="mt-4 text-2xl font-semibold text-gray-700">Cargando datos del Personal...</p>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #formContent>
+    <form [formGroup]="PersonalForm" class="flex flex-col gap-6 p-4">
+      <div class="grid grid-cols-1 gap-6">
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Usuario</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput formControlName="usuario" placeholder="Ingrese el nombre de usuario">
+          <mat-error *ngIf="PersonalForm.get('usuario')?.invalid && PersonalForm.get('usuario')?.touched">
+            El usuario es requerido
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>CFP</mat-label>
+          <mat-icon matPrefix>school</mat-icon>
+          <mat-select formControlName="id_cfp">
+            <mat-option *ngFor="let escuela of escuelas" [value]="escuela.id">
+              {{escuela.nombre_cfp}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="PersonalForm.get('id_cfp')?.invalid && PersonalForm.get('id_cfp')?.touched">
+            El CFP es requerido
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </form>
+  </ng-template>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="p-4">
+  <button mat-button (click)="cancelar()" class="mr-2">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="PersonalForm.invalid || isLoading" (click)="savePersonal()">
+    {{ operation }}
+  </button>
+</mat-dialog-actions>
